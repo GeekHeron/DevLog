@@ -81,11 +81,15 @@ const EN_NAV_LI_RE = /^[ \t]*<li><a href="(?:\.\.\/|\/)?(?:index|article|works|a
 /** 语言切换行（ontology 页专属，原文落点指向自身） */
 const LANG_BTN_LINE_RE = /^[ \t]*<li><a href="\.\.\/article-manufacturing-ai-ontology\.html" class="lang-btn"[^>]*>[^<]*<\/a><\/li>\r?\n/m;
 
-/** 英文页 logo / 齿轮图标两处链接值（原写法有 / 与 ../ 两种，统一为 ../）
+/** 英文页 logo / 齿轮图标链接值（原写法有 / 与 ../ 两种，统一为 ../）
+ *  齿轮图标另有一项有意变更：/en/ 下页面由错误的 image-compressor.html
+ *  修正为 ../image-compressor.html，避免 404。这里与 logo 一样将 href 值归一化，
+ *  两侧同时扣减后仍要求其余内容逐字节一致。
  *  注意：不能用 `^(.*<a href=")` 这种贪婪前缀 + 换行匹配 —— 它会把上一行末尾的
  *  \n 一并吃掉，导致空行少一个。改为精确匹配行的开头。 */
 const EN_LOGO_A_RE = /^([ \t]*<a href=")[^"]*(" class="logo">)$/gm;
 const EN_LOGO_IMG_RE = /^([ \t]*<img src=")[^"]*(" alt="GeekHeron Logo"[^>]*>)$/gm;
+const EN_TOOL_A_RE = /^([ \t]*<a href=")[^"]*(" class="tool-icon"[^>]*>)$/gm;
 
 /** 哪些页面适用「英文导航统一」扣减：
  *  · /en/ 目录下的全部英文页；
@@ -135,6 +139,7 @@ function stripEnNav(src, rel) {
   const langRe = () => /^[ \t]*<li><a href="\.\.\/article-manufacturing-ai-ontology\.html" class="lang-btn"[^>]*>[^<]*<\/a><\/li>\r?\n/m;
   const logoARe = () => /^([ \t]*<a href=")[^"]*(" class="logo">)$/gm;
   const logoImgRe = () => /^([ \t]*<img src=")[^"]*(" alt="GeekHeron Logo"[^>]*>)$/gm;
+  const toolARe = () => /^([ \t]*<a href=")[^"]*(" class="tool-icon"[^>]*>)$/gm;
   let out = src;
   const m1 = out.match(navRe());
   if (m1) out = out.replace(navRe(), '');
@@ -142,6 +147,7 @@ function stripEnNav(src, rel) {
   if (m2) out = out.replace(langRe(), '');
   out = out.replace(logoARe(), '$1\u0000$2');
   out = out.replace(logoImgRe(), '$1\u0000$2');
+  out = out.replace(toolARe(), '$1\u0000$2');
   return { out, count: (m1 ? m1.length : 0) + (m2 ? 1 : 0) };
 }
 

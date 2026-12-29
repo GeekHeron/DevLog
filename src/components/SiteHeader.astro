@@ -88,7 +88,7 @@ const FROZEN_EN_ONTOLOGY = `    <header class="site-header">
             </ul>
         </nav>
         <div class="header-right">
-            <a href="image-compressor.html" class="tool-icon" title="图片压缩工具" aria-label="图片压缩工具">⚙</a>
+            <a href="../image-compressor.html" class="tool-icon" title="图片压缩工具" aria-label="图片压缩工具">⚙</a>
         </div>
     </header>`;
 
@@ -156,13 +156,12 @@ if (__frozen === 'en-article-manufacturing-ai-ontology') {
   L.push(`${at(1)}</nav>`);
 
   // 右侧工具图标（时钟已于后续迭代整体移除）
-  // 注：齿轮链接保持归档原文的相对写法，不随 hrefPrefix 改写 —— 这意味着
-  //     /en/ 下的页面会解析到 /en/image-compressor.html（归档站同样如此，属既有缺陷）。
-  //     若日后要修，改这一行并同步登记到 verify.mjs 即可。
+  // 齿轮链接随 hrefPrefix 改写，避免 /en/ 下页面解析到不存在的 /en/image-compressor.html；
+  // 有意变更已登记到 verify.mjs。
   if (tool) {
     if (innerBlank) L.push('');
     L.push(`${at(1)}<div class="header-right">`);
-    L.push(`${at(2)}<a href="image-compressor.html" class="tool-icon" title="图片压缩工具" aria-label="图片压缩工具">⚙</a>`);
+    L.push(`${at(2)}<a href="${link('image-compressor.html')}" class="tool-icon" title="图片压缩工具" aria-label="图片压缩工具">⚙</a>`);
     L.push(`${at(1)}</div>`);
   } else if (tailBlank) {
     L.push('');

@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 // Static site. build.format='file' keeps the original /foo.html URLs so that
 // existing inbound links, canonical tags and SEO are preserved 1:1.
 export default defineConfig({
-  site: 'https://geekheron.space',
+  site: 'https://geekheron.cn',
   build: {
     format: 'file',
   },

@@ -21,7 +21,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SRC = path.join(ROOT, 'src', 'sources');
 const PAGES = path.join(ROOT, 'src', 'pages');
-const SITE = 'https://geekheron.space';
+const SITE = 'https://geekheron.cn';
 
 // ---- 解析参数 ----
 const argv = process.argv.slice(2);
